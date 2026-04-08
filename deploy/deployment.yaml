@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-program-deployment
+  labels:
+    app: my-program
+spec:
+  replicas: 3  # количество реплик приложения
+  selector:
+    matchLabels:
+      app: my-program
+  template:
+    metadata:
+      labels:
+        app: my-program
+    spec:
+      containers:
+      - name: my-program
+        image: michlich/my-program:latest  # образ из Docker Hub
+        ports:
+        - containerPort: 8080  # порт приложения внутри контейнера
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        # environment:  # переменные окружения (раскомментируйте при необходимости)
+        # - name: ENV_VAR
+        #   value: "value"
